@@ -1,0 +1,424 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>소나무 지킴이 — 신고 완료 및 처리 현황</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D9532F',
+        'success': '#1B5E3A',
+        'success-container': '#DCE5DB',
+        'on-success-container': '#00391E',
+        'warning': '#B45309',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#AC3311',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD1',
+        'light-on-secondary-container': '#611300',
+        'light-tertiary': '#662731',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1EE',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#FFB4A1',
+        'dark-on-secondary': '#611300',
+        'dark-secondary-container': '#952300',
+        'dark-on-secondary-container': '#FFAA94',
+        'dark-tertiary': '#FFB2BA',
+        'dark-on-tertiary': '#571C26',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'title': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'body': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'label': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'accordion-toggle': '200ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'accordion-toggle': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'accordion-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b-[1.5px] border-light-outline-variant px-page-margin py-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-icon -->
+          <a href="../pine-wilt-report/PineWiltReport.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="신고 작성 화면으로 돌아가기" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container-low border-[1.5px] border-light-outline-variant text-light-on-surface hover:bg-light-surface-container shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">소나무 지킴이</p>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">신고 완료 및 처리 현황</h1>
+          </div>
+        </div>
+
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary bg-light-surface-variant px-2.5 py-1 rounded tabular-nums shrink-0">
+          PN-2026-0842
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-32 flex flex-col gap-gutter-xl">
+
+      <!-- Confirmation & Live Dispatch Banner -->
+      <section aria-labelledby="confirm-status-heading" class="flex flex-col gap-gutter-md">
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded bg-light-surface-container-lowest border-[1.5px] border-light-primary flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-success-container text-on-success-container shrink-0">
+              <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs flex-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <!-- COMPONENT: badge-status-success -->
+                <span id="dispatch-badge" data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-success-container text-on-success-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">local_shipping</span>
+                  <span id="dispatch-badge-text" data-design-text-token="label-md">방제팀 출동 배정됨</span>
+                </span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2026.12.03 18:24</span>
+              </div>
+              <h2 id="confirm-status-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+                신고가 정상 접수되었습니다
+              </h2>
+              <p id="dispatch-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                관할 방제팀에 GPS 좌표와 현장 사진이 전달되어 담당 직원이 배정되었습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Assigned Ranger / Dispatch Info Box -->
+          <div class="p-gutter-md rounded bg-light-surface-container-low border-[1.5px] border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">engineering</span>
+              </span>
+              <div class="flex flex-col">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">북한산국립공원 산림보호과</span>
+                <span id="ranger-eta" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">담당: 김민수 주무관 · 내일 09:00 출동 예정</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4-Step Processing Timeline -->
+      <section aria-labelledby="timeline-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="timeline-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            처리 진행 단계
+          </h2>
+          <span id="step-progress-text" data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">2 / 4단계 진행 중</span>
+        </div>
+
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant flex flex-col gap-gutter-lg">
+          <!-- Step 1: Completed -->
+          <div class="flex items-start gap-gutter-md">
+            <div class="flex flex-col items-center gap-gutter-xs shrink-0">
+              <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">check</span>
+              </span>
+              <span class="w-0.5 h-8 bg-light-primary"></span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs flex-1 pb-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">1. 신고 접수 완료</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary tabular-nums">18:24 완료</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                5대 증상 체크(2개), GPS 좌표 및 현장 사진 1장이 안전하게 등록되었습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2: Active (Assigned / Dispatching) -->
+          <div class="flex items-start gap-gutter-md">
+            <div class="flex flex-col items-center gap-gutter-xs shrink-0">
+              <span id="step2-dot" class="w-8 h-8 rounded-full bg-warning-container text-on-warning-container border-[1.5px] border-warning inline-flex items-center justify-center">
+                <span id="step2-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">local_shipping</span>
+              </span>
+              <span id="step2-line" class="w-0.5 h-8 bg-light-outline-variant"></span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs flex-1 pb-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="step2-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">2. 담당 직원 배정 및 출동</span>
+                <span id="step2-status" data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container bg-warning-container px-2 py-0.5 rounded">진행 중</span>
+              </div>
+              <p id="step2-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                방제팀 직원이 배정되어 현장 출동을 준비하고 있습니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3: Pending / Active -->
+          <div class="flex items-start gap-gutter-md">
+            <div class="flex flex-col items-center gap-gutter-xs shrink-0">
+              <span id="step3-dot" class="w-8 h-8 rounded-full bg-light-surface-container text-light-outline border-[1.5px] border-light-outline-variant inline-flex items-center justify-center">
+                <span id="step3-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">biotech</span>
+              </span>
+              <span id="step3-line" class="w-0.5 h-8 bg-light-outline-variant"></span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs flex-1 pb-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="step3-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">3. 현장 확인 및 정밀 진단</span>
+                <span id="step3-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline">대기</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                현장에 도착하여 소나무재선충 감염 여부를 정밀 진단합니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4: Pending -->
+          <div class="flex items-start gap-gutter-md">
+            <div class="flex flex-col items-center shrink-0">
+              <span id="step4-dot" class="w-8 h-8 rounded-full bg-light-surface-container text-light-outline border-[1.5px] border-light-outline-variant inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">verified</span>
+              </span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs flex-1">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span id="step4-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface-variant">4. 방제 조치 완료 및 알림</span>
+                <span id="step4-status" data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline">대기</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                감염 확인 시 즉시 방제 조치를 완료하고 처리 결과를 안내해 드립니다.
+              </p>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Submitted Report Summary -->
+      <section aria-labelledby="summary-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="summary-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+          접수된 신고 내용
+        </h2>
+
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDg1iF5u-rB2ulV4S8HNCuT3bl2TFJNnqv64rDzyIvajo078aU0SvnONakcZhkrtpRH21hfUYlQrqIJdad9odqvGoCEbsppoMAxTJnOKetl-wOCtRsd-EjYQZfRv8aBXaj2ukp1AVwZm1YA-xSggAzlWv2ZkkzJBQIdL45nZlMEL3T4YTmFG57bS6O7gzoaKGKNvHpwYpnlWv_K1-08S6NN4pumU-nHjbaIK8WpNh92uyBFwNZSwnfJXGWnU_M6PkmSZA" alt="접수된 현장 피해목 사진" class="w-20 h-20 object-cover rounded border-[1.5px] border-light-outline-variant shrink-0">
+            <div class="flex flex-col gap-gutter-xs flex-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">서울특별시 강북구 우이동 산 4-1 인근</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">37.6584° N, 126.9779° E</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">피해 의심 나무: 1그루 · 현장 사진 1장</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm border-t-[1.5px] border-light-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">선택한 의심 증상 (2 / 5개)</span>
+            <ul class="flex flex-col gap-gutter-xs">
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">check_box</span>
+                <span data-design-text-token="body-md">1. 솔잎이 붉게 변해 처짐</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm font-body text-body-md text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">check_box</span>
+                <span data-design-text-token="body-md">2. 아래 잎부터 급격히 고사</span>
+              </li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t-[1.5px] border-light-outline-variant">
+      <div class="max-w-md mx-auto px-page-margin py-gutter-md flex items-center gap-gutter-sm">
+        <!-- COMPONENT: button-secondary -->
+        <button id="simulate-status-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center min-h-12 px-4 py-3 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low shrink-0">
+          <span data-design-text-token="label-md">상태 갱신</span>
+        </button>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="../pine-wilt-report/PineWiltReport.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center min-h-12 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">새로운 피해목 신고하기</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const simulateBtn = document.getElementById('simulate-status-btn');
+      const dispatchBadgeText = document.getElementById('dispatch-badge-text');
+      const dispatchDesc = document.getElementById('dispatch-desc');
+      const rangerEta = document.getElementById('ranger-eta');
+      const stepProgressText = document.getElementById('step-progress-text');
+
+      const step2Dot = document.getElementById('step2-dot');
+      const step2Icon = document.getElementById('step2-icon');
+      const step2Line = document.getElementById('step2-line');
+      const step2Status = document.getElementById('step2-status');
+      const step2Desc = document.getElementById('step2-desc');
+
+      const step3Dot = document.getElementById('step3-dot');
+      const step3Line = document.getElementById('step3-line');
+      const step3Title = document.getElementById('step3-title');
+      const step3Status = document.getElementById('step3-status');
+
+      let currentStage = 2;
+
+      simulateBtn.addEventListener('click', function () {
+        if (currentStage === 2) {
+          currentStage = 3;
+          dispatchBadgeText.textContent = '직원 현장 출동 중';
+          dispatchDesc.textContent = '김민수 주무관이 신고 위치로 이동 중이며, 약 15분 뒤 현장에 도착합니다.';
+          rangerEta.textContent = '담당: 김민수 주무관 · 현장 이동 중 (도착 약 15분 전)';
+          stepProgressText.textContent = '3 / 4단계 진행 중';
+
+          step2Dot.className = 'w-8 h-8 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center';
+          step2Icon.textContent = 'check';
+          step2Line.className = 'w-0.5 h-8 bg-light-primary';
+          step2Status.className = 'font-label text-label-sm text-light-primary';
+          step2Status.textContent = '출동 완료';
+          step2Desc.textContent = '방제팀 직원이 현장으로 출동을 완료했습니다.';
+
+          step3Dot.className = 'w-8 h-8 rounded-full bg-warning-container text-on-warning-container border-[1.5px] border-warning inline-flex items-center justify-center';
+          step3Title.className = 'font-title text-title-md text-light-on-surface';
+          step3Status.className = 'font-label text-label-sm text-on-warning-container bg-warning-container px-2 py-0.5 rounded';
+          step3Status.textContent = '진단 중';
+        } else {
+          currentStage = 2;
+          dispatchBadgeText.textContent = '방제팀 출동 배정됨';
+          dispatchDesc.textContent = '관할 방제팀에 GPS 좌표와 현장 사진이 전달되어 담당 직원이 배정되었습니다.';
+          rangerEta.textContent = '담당: 김민수 주무관 · 내일 09:00 출동 예정';
+          stepProgressText.textContent = '2 / 4단계 진행 중';
+
+          step2Dot.className = 'w-8 h-8 rounded-full bg-warning-container text-on-warning-container border-[1.5px] border-warning inline-flex items-center justify-center';
+          step2Icon.textContent = 'local_shipping';
+          step2Line.className = 'w-0.5 h-8 bg-light-outline-variant';
+          step2Status.className = 'font-label text-label-sm text-on-warning-container bg-warning-container px-2 py-0.5 rounded';
+          step2Status.textContent = '진행 중';
+          step2Desc.textContent = '방제팀 직원이 배정되어 현장 출동을 준비하고 있습니다.';
+
+          step3Dot.className = 'w-8 h-8 rounded-full bg-light-surface-container text-light-outline border-[1.5px] border-light-outline-variant inline-flex items-center justify-center';
+          step3Title.className = 'font-title text-title-md text-light-on-surface-variant';
+          step3Status.className = 'font-label text-label-sm text-light-outline';
+          step3Status.textContent = '대기';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

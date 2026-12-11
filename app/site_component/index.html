@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; overflow: hidden; }
+  iframe { display: block; width: 100%; border: 0; }
+</style>
+<iframe title="소나무 지킴이" allow="geolocation"></iframe>
+<script>
+  const frame = document.querySelector("iframe");
+  const waiting = new Map();
+  let currentPage;
+  let queue = Promise.resolve();
+
+  function notify(type, data = {}) {
+    window.parent.postMessage({isStreamlitMessage: true, type, ...data}, "*");
+  }
+
+  async function serializeForm(form) {
+    const fields = {};
+    const photos = [];
+    for (const [name, value] of form.entries()) {
+      if (name === "photos") {
+        if (!value.size) continue;
+        if (photos.length >= 3 || value.size > 10 * 1024 * 1024) {
+          throw new Error("사진은 최대 3장, 장당 10MB까지 첨부할 수 있습니다.");
+        }
+        photos.push(await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result.split(",")[1]);
+          reader.onerror = () => reject(new Error("사진을 읽지 못했습니다."));
+          reader.readAsDataURL(value);
+        }));
+      } else {
+        (fields[name] ??= []).push(value);
+      }
+    }
+    return {fields, photos};
+  }
+
+  window.pineRequest = (action, data) => {
+    const task = queue.then(async () => {
+      const payload = action === "submit" ? await serializeForm(data) : data;
+      const id = crypto.randomUUID();
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          waiting.delete(id);
+          reject(new Error("서버 응답이 지연되고 있습니다. 다시 시도해 주세요."));
+        }, 45000);
+        waiting.set(id, result => { clearTimeout(timer); resolve(result); });
+        notify("streamlit:setComponentValue", {value: {id, action, payload}, dataType: "json"});
+      });
+    });
+    queue = task.catch(() => {});
+    return task;
+  };
+
+  function resize() {
+    let available = 800;
+    try { available = window.parent.innerHeight - 52; } catch {}
+    const height = Math.max(320, available);
+    frame.style.height = height + "px";
+    notify("streamlit:setFrameHeight", {height});
+  }
+
+  frame.addEventListener("load", () => {
+    const doc = frame.contentDocument;
+    if (!doc) return;
+    doc.addEventListener("click", event => {
+      const anchor = event.target.closest("a");
+      if (!anchor || !["/", "/qr", "/admin"].includes(anchor.getAttribute("href"))) return;
+      event.preventDefault();
+      window.pineRequest("navigate", anchor.getAttribute("href")).catch(() => {});
+    });
+    const refresh = doc.getElementById("simulate-status-btn");
+    if (refresh) refresh.onclick = () => window.pineRequest("refresh", null);
+  });
+
+  addEventListener("message", event => {
+    if (event.source !== window.parent || event.data?.type !== "streamlit:render") return;
+    const args = event.data.args;
+    if (args.response && waiting.has(args.response.id)) {
+      waiting.get(args.response.id)(args.response.result);
+      waiting.delete(args.response.id);
+    }
+    if (currentPage !== args.page_key) {
+      currentPage = args.page_key;
+      frame.srcdoc = args.markup;
+    }
+    resize();
+  });
+  try { window.parent.addEventListener("resize", resize); } catch {}
+  notify("streamlit:componentReady", {apiVersion: 1});
+  resize();
+</script>

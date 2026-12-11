@@ -1,0 +1,12 @@
+[project]
+name = "pine-guardian"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "plotly>=7.2.0",
+    "pyproj>=3.8.0",
+    "qrcode[pil]>=8.2",
+    "streamlit>=1.68.0",
+    "tzdata>=2026.6",
+]
+

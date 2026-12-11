@@ -1,0 +1,930 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>소나무 지킴이 — 소나무재선충 5대 증상 신고</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D9532F',
+        'success': '#1B5E3A',
+        'success-container': '#DCE5DB',
+        'on-success-container': '#00391E',
+        'warning': '#B45309',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#004526',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E3A',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#AC3311',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD1',
+        'light-on-secondary-container': '#611300',
+        'light-tertiary': '#662731',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F8FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E6',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DB',
+        'light-on-surface-variant': '#404942',
+        'light-outline': '#707971',
+        'light-outline-variant': '#C0C9BF',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1EE',
+        'dark-primary': '#92D5A8',
+        'dark-on-primary': '#00391E',
+        'dark-primary-container': '#1B5E3A',
+        'dark-on-primary-container': '#92D5A8',
+        'dark-secondary': '#FFB4A1',
+        'dark-on-secondary': '#611300',
+        'dark-secondary-container': '#952300',
+        'dark-on-secondary-container': '#FFAA94',
+        'dark-tertiary': '#FFB2BA',
+        'dark-on-tertiary': '#571C26',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-container-lowest': '#0C0F0E',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#404942',
+        'dark-on-surface-variant': '#C0C9BF',
+        'dark-outline': '#8A938A',
+        'dark-outline-variant': '#404942',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'title': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'body': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'label': ['"IBM Plex Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'accordion-toggle': '200ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'accordion-toggle': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'accordion-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b-[1.5px] border-light-outline-variant px-page-margin py-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">park</span>
+          </span>
+          <div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary">산림청 · 지자체 연계</p>
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">소나무 지킴이</h1>
+          </div>
+        </div>
+        <!-- COMPONENT: badge-numeric -->
+        <span id="header-progress-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-md tabular-nums">
+          <span id="header-count-text" data-design-text-token="label-md">2 / 5 선택</span>
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-32 flex flex-col gap-gutter-xl">
+
+      <!-- Intro & Live Risk Meter -->
+      <section aria-labelledby="checklist-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="checklist-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">
+            피해 의심 소나무의 5가지 특징을 확인해 주세요
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            산행 중 이상한 소나무를 발견하셨나요? 아래 5개 항목의 구별 팁을 확인하고 해당 증상을 선택해 바로 신고할 수 있습니다.
+          </p>
+        </div>
+
+        <!-- Live Risk Status Banner -->
+        <div id="risk-banner" role="status" aria-live="polite" class="p-gutter-md rounded bg-warning-container border-[1.5px] border-light-outline-variant flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="risk-icon" class="material-symbols-outlined text-headline-md text-on-warning-container" aria-hidden="true">info</span>
+            <div class="flex flex-col">
+              <span id="risk-title" data-design-text-token="label-lg" class="font-label text-label-lg text-on-warning-container">관찰 필요 (2개 증상 선택)</span>
+              <span id="risk-subtitle" data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">3개 이상 해당 시 재선충 감염 의심이 높습니다.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5-Item Symptom Checklist -->
+      <section aria-label="소나무재선충 피해목 5대 증상 체크리스트" class="flex flex-col gap-gutter-md">
+
+        <!-- Symptom 1 (Checked & Expanded by default for clear onboarding) -->
+        <article data-symptom-card="1" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-primary ring-1 ring-light-primary transition-colors duration-state-change ease-state-change overflow-hidden">
+          <div class="p-gutter-lg flex items-start gap-gutter-md">
+            <label class="flex items-start gap-gutter-md flex-1 cursor-pointer min-h-12">
+              <input type="checkbox" name="symptom" value="1" checked class="symptom-checkbox mt-0.5 w-6 h-6 rounded-sm border-[1.5px] border-light-primary text-light-primary focus:ring-light-primary focus:ring-offset-0 shrink-0">
+              <span class="flex flex-col gap-gutter-xs flex-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  1. 솔잎이 붉게 변해 처짐
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  건강한 초록빛 대신 붉은 갈색으로 마르며 잎 전체가 우산처럼 힘없이 처집니다.
+                </span>
+              </span>
+            </label>
+            <button type="button" data-accordion-toggle="1" aria-expanded="true" aria-controls="symptom-detail-1" aria-label="1번 증상 구별 팁 접기" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant text-light-on-surface-variant shrink-0 hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-headline-md transition-transform duration-accordion-toggle rotate-180" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <div id="symptom-detail-1" class="px-gutter-lg pb-gutter-lg pt-gutter-md flex flex-col gap-gutter-sm border-t-[1.5px] border-light-outline-variant bg-light-surface-container-lowest">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+              구별 팁: 가뭄 피해는 잎 끝만 마르지만, 재선충은 가지 끝 솔잎 전체가 한꺼번에 아래로 축 처집니다.
+            </p>
+          </div>
+        </article>
+
+        <!-- Symptom 2 (Checked, Collapsed) -->
+        <article data-symptom-card="2" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-primary ring-1 ring-light-primary transition-colors duration-state-change ease-state-change overflow-hidden">
+          <div class="p-gutter-lg flex items-start gap-gutter-md">
+            <label class="flex items-start gap-gutter-md flex-1 cursor-pointer min-h-12">
+              <input type="checkbox" name="symptom" value="2" checked class="symptom-checkbox mt-0.5 w-6 h-6 rounded-sm border-[1.5px] border-light-primary text-light-primary focus:ring-light-primary focus:ring-offset-0 shrink-0">
+              <span class="flex flex-col gap-gutter-xs flex-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  2. 아래 잎부터 급격히 고사
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  아래쪽 묵은 잎부터 붉어지기 시작해 몇 달 만에 나무 전체가 빠르게 말라갑니다.
+                </span>
+              </span>
+            </label>
+            <button type="button" data-accordion-toggle="2" aria-expanded="false" aria-controls="symptom-detail-2" aria-label="2번 증상 비교 사진 펼치기" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container-low border-[1.5px] border-light-outline-variant text-light-on-surface-variant shrink-0 hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-headline-md transition-transform duration-accordion-toggle" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <div id="symptom-detail-2" class="hidden px-gutter-lg pb-gutter-lg pt-0 flex flex-col gap-gutter-sm border-t-[1.5px] border-light-outline-variant bg-light-surface-container-lowest">
+            <div class="pt-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDg1iF5u-rB2ulV4S8HNCuT3bl2TFJNnqv64rDzyIvajo078aU0SvnONakcZhkrtpRH21hfUYlQrqIJdad9odqvGoCEbsppoMAxTJnOKetl-wOCtRsd-EjYQZfRv8aBXaj2ukp1AVwZm1YA-xSggAzlWv2ZkkzJBQIdL45nZlMEL3T4YTmFG57bS6O7gzoaKGKNvHpwYpnlWv_K1-08S6NN4pumU-nHjbaIK8WpNh92uyBFwNZSwnfJXGWnU_M6PkmSZA" alt="주변 건강한 초록 소나무들 사이에서 한 그루만 전체적으로 붉게 말라 죽은 모습" class="w-full h-40 object-cover rounded border-[1.5px] border-light-outline-variant">
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+              구별 팁: 주변 소나무는 푸른데 특정 나무만 급속도로 붉게 변해 있다면 의심 신호입니다.
+            </p>
+          </div>
+        </article>
+
+        <!-- Symptom 3 -->
+        <article data-symptom-card="3" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant transition-colors duration-state-change ease-state-change overflow-hidden">
+          <div class="p-gutter-lg flex items-start gap-gutter-md">
+            <label class="flex items-start gap-gutter-md flex-1 cursor-pointer min-h-12">
+              <input type="checkbox" name="symptom" value="3" class="symptom-checkbox mt-0.5 w-6 h-6 rounded-sm border-[1.5px] border-light-outline text-light-primary focus:ring-light-primary focus:ring-offset-0 shrink-0">
+              <span class="flex flex-col gap-gutter-xs flex-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  3. 마른 잎이 가지에 붙어있음
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  완전히 붉게 마른 잎이 바람이 불어도 떨어지지 않고 가지 끝에 그대로 매달려 있습니다.
+                </span>
+              </span>
+            </label>
+            <button type="button" data-accordion-toggle="3" aria-expanded="false" aria-controls="symptom-detail-3" aria-label="3번 증상 비교 사진 펼치기" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container-low border-[1.5px] border-light-outline-variant text-light-on-surface-variant shrink-0 hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-headline-md transition-transform duration-accordion-toggle" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <div id="symptom-detail-3" class="hidden px-gutter-lg pb-gutter-lg pt-0 flex flex-col gap-gutter-sm border-t-[1.5px] border-light-outline-variant bg-light-surface-container-lowest">
+            <div class="pt-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCpoftaHD4RbS_LhYvk3-2f2BYnnRr2Tn9flVxV4wDiS57qVetvVZdYfJuLIukKtZvSSEo75_HRMcyh7ovGvfcxzfgAvCHx04Ff600IazY_wHhr2Wa0if0TRj8zwCxtb1CQBXuUrV7mlUbYwj-jYr6bx1pe4zFOCcofvongqmrdm7iA6LGzl4HpizYN7-bggEKkmKZa7V_eJIINYdmBFEBCmi6S3YuLnir8pZ_MJsNMHtLge7Qidlcu5aBPQSYF_E0CBrDJNH1A_A" alt="마른 붉은 솔잎이 바닥에 떨어지지 않고 가지에 매달려 있는 모습" class="w-full h-40 object-cover rounded border-[1.5px] border-light-outline-variant">
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+              구별 팁: 자연 낙엽은 갈색으로 변한 뒤 쉽게 떨어지지만, 감염목은 잎이 가지에 단단히 붙어 있습니다.
+            </p>
+          </div>
+        </article>
+
+        <!-- Symptom 4 -->
+        <article data-symptom-card="4" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant transition-colors duration-state-change ease-state-change overflow-hidden">
+          <div class="p-gutter-lg flex items-start gap-gutter-md">
+            <label class="flex items-start gap-gutter-md flex-1 cursor-pointer min-h-12">
+              <input type="checkbox" name="symptom" value="4" class="symptom-checkbox mt-0.5 w-6 h-6 rounded-sm border-[1.5px] border-light-outline text-light-primary focus:ring-light-primary focus:ring-offset-0 shrink-0">
+              <span class="flex flex-col gap-gutter-xs flex-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  4. 껍질에 송진이 나오지 않음
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  나무껍질이 살짝 벗겨진 곳을 만져보았을 때 끈적한 송진 없이 속이 메말라 있습니다.
+                </span>
+              </span>
+            </label>
+            <button type="button" data-accordion-toggle="4" aria-expanded="false" aria-controls="symptom-detail-4" aria-label="4번 증상 비교 사진 펼치기" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container-low border-[1.5px] border-light-outline-variant text-light-on-surface-variant shrink-0 hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-headline-md transition-transform duration-accordion-toggle" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <div id="symptom-detail-4" class="hidden px-gutter-lg pb-gutter-lg pt-0 flex flex-col gap-gutter-sm border-t-[1.5px] border-light-outline-variant bg-light-surface-container-lowest">
+            <div class="pt-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAXIuUsCx38aTNZC9JfHU6mQB-88DuojMbh39kAT5kWzeiXlf8EYyUO9A6HFT3l1f40J2IbOl4-VnKwkdXwzeE_md8c6iBfyRRURS4p4Ug3eDPr5ihNz122YoKw06L3fmy-ysFe_ElPHGWIAp7t3yV1pzZOFoiFtPcX4km5y9DWBc_AsDZMmTuENGRvCYRZYIOOABcERwXQHbe21J5wnRVsg-urFhX7Za10wu8mwYn1hHf-HrRioZtI-2bDUkrV0MH-Ayjv" alt="껍질 안쪽이 송진 없이 메말라 있는 소나무 줄기" class="w-full h-40 object-cover rounded border-[1.5px] border-light-outline-variant">
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+              구별 팁: 건강한 소나무는 상처 부위에서 맑고 끈적한 송진이 배어 나오지만, 감염목은 수분 이동이 막혀 바짝 말라 있습니다.
+            </p>
+          </div>
+        </article>
+
+        <!-- Symptom 5 -->
+        <article data-symptom-card="5" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant transition-colors duration-state-change ease-state-change overflow-hidden">
+          <div class="p-gutter-lg flex items-start gap-gutter-md">
+            <label class="flex items-start gap-gutter-md flex-1 cursor-pointer min-h-12">
+              <input type="checkbox" name="symptom" value="5" class="symptom-checkbox mt-0.5 w-6 h-6 rounded-sm border-[1.5px] border-light-outline text-light-primary focus:ring-light-primary focus:ring-offset-0 shrink-0">
+              <span class="flex flex-col gap-gutter-xs flex-1">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                  5. 줄기에 둥근 벌레 구멍
+                </span>
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  매개충(솔수염하늘소)이 드나든 5~7mm 크기의 둥근 구멍이나 톱밥 가루가 보입니다.
+                </span>
+              </span>
+            </label>
+            <button type="button" data-accordion-toggle="5" aria-expanded="false" aria-controls="symptom-detail-5" aria-label="5번 증상 비교 사진 펼치기" class="inline-flex items-center justify-center w-11 h-11 rounded bg-light-surface-container-low border-[1.5px] border-light-outline-variant text-light-on-surface-variant shrink-0 hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+              <span class="material-symbols-outlined text-headline-md transition-transform duration-accordion-toggle" aria-hidden="true">expand_more</span>
+            </button>
+          </div>
+
+          <div id="symptom-detail-5" class="hidden px-gutter-lg pb-gutter-lg pt-0 flex flex-col gap-gutter-sm border-t-[1.5px] border-light-outline-variant bg-light-surface-container-lowest">
+            <div class="pt-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDzd-JCxvLYZ3ShlP_qus4Mofv2M8P27rH3TI5F4B9mMxGj-HXNsKvoatnQgyssmYcqH3-5mru8scVZ35hc1BYvn4TqcqMPdX7Kp76kiYDVkUuxAnzFZ8Fe3q_C46bE-NX2nzvI1JBLwOwjmLryThVAfN-W_d-9Cp6DYwagmIvhrjk4fDMF4FXO9dCOObuEB1AFa4zTZogOoCX59t2lLS0lP4uOvFWPfuAqzqZihZSLyO2z_M_vceIPjVh02agbSsO6Tg_Z" alt="소나무 줄기 껍질에 난 둥근 매개충 탈출 구멍" class="w-full h-40 object-cover rounded border-[1.5px] border-light-outline-variant">
+            </div>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">
+              구별 팁: 줄기 주변이나 뿌리 쪽에 톱밥 같은 목재 가루가 떨어져 있는지도 함께 살펴보세요.
+            </p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Location Auto-GPS, Map & KFS CSV Risk Check Section -->
+      <section aria-labelledby="location-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="location-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            신고 위치 및 의심 지역 판별
+          </h2>
+          <!-- COMPONENT: badge-status-success -->
+          <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-success-container text-on-success-container font-label text-label-md shrink-0">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">my_location</span>
+            <span data-design-text-token="label-md">GPS 자동 입력됨</span>
+          </span>
+        </div>
+
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant flex flex-col gap-gutter-md">
+          <!-- Interactive Topographic Map Preview with 2km KFS Outbreak Pins -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div id="gps-map-container" role="application" aria-label="신고 위치 및 주변 피해목 지도 확인 영역 (탭하여 핀 위치 미세 조정)" class="relative w-full h-48 rounded overflow-hidden border-[1.5px] border-light-outline-variant bg-light-surface-container-low cursor-crosshair">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDAFSHnfobDyJPVwTgqoLqIAiT_ZFa2g_06-tY62o3vI72etYqvQATO2psGNYIMrnoz8yBKcHZEz1T6fQ1oksz_DO5tVz55EwuCxiubGXj7LvVR9Jr75uOU5J7umEJndaWNUxOzklD-yHoPRrJMv5rNebZPhw9uiF32WXC3UhfBoFykKMziwYEPMb8CNaJnM9GUsAKmjELSb8fKuYlv744CdQdXcKNTdStTpXxQmTh6HzUUAkS57Kp9" alt="북한산국립공원 백운대 탐방로 및 주변 산림청 피해 발생지 지형도" class="w-full h-full object-cover select-none pointer-events-none">
+
+              <!-- 2km Radius & My Report Pin Marker -->
+              <div id="map-pin-wrapper" style="left: 50%; top: 50%;" class="absolute -translate-x-1/2 -translate-y-1/2 flex items-center justify-center pointer-events-none transition-all duration-state-change ease-state-change">
+                <span class="w-32 h-32 rounded-full bg-light-primary/10 border-[1.5px] border-dashed border-light-primary flex items-center justify-center">
+                  <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary border-[1.5px] border-light-surface-container-lowest inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                  </span>
+                </span>
+              </div>
+
+              <!-- Nearby KFS CSV Outbreak Pins -->
+              <div id="outbreak-pins">
+                <div style="left: 63%; top: 36%;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5 pointer-events-none">
+                  <span class="w-5 h-5 rounded-full bg-light-secondary text-light-on-secondary border-[1.5px] border-light-surface-container-lowest inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">forest</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-light-surface-container-lowest border border-light-secondary font-mono text-label-sm text-light-secondary tabular-nums">420m</span>
+                </div>
+
+                <div style="left: 33%; top: 64%;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5 pointer-events-none">
+                  <span class="w-5 h-5 rounded-full bg-light-secondary text-light-on-secondary border-[1.5px] border-light-surface-container-lowest inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">forest</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-light-surface-container-lowest border border-light-secondary font-mono text-label-sm text-light-secondary tabular-nums">890m</span>
+                </div>
+
+                <div style="left: 73%; top: 68%;" class="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5 pointer-events-none">
+                  <span class="w-5 h-5 rounded-full bg-light-secondary text-light-on-secondary border-[1.5px] border-light-surface-container-lowest inline-flex items-center justify-center">
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">forest</span>
+                  </span>
+                  <span data-design-text-token="label-sm" class="px-1.5 py-0.5 rounded bg-light-surface-container-lowest border border-light-secondary font-mono text-label-sm text-light-secondary tabular-nums">1.4km</span>
+                </div>
+              </div>
+
+              <!-- Map Overlay: Accuracy Pill -->
+              <span data-design-text-token="label-sm" class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-label text-label-sm text-light-on-surface tabular-nums">
+                반경 2km · ±5m
+              </span>
+
+              <!-- Map Overlay: Recenter Button -->
+              <button id="recenter-map-btn" type="button" aria-label="현재 GPS 위치로 핀 초기화" class="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-label-md" aria-hidden="true">my_location</span>
+                <span data-design-text-token="label-sm">내 위치</span>
+              </button>
+            </div>
+
+            <!-- Legend -->
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+                  <span data-design-text-token="label-sm">내 신고 위치</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-secondary inline-block"></span>
+                  <span data-design-text-token="label-sm">산림청 피해 발생지</span>
+                </span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">지도 탭 조정</span>
+            </div>
+          </div>
+
+          <!-- Auto-detected Address & Coordinates -->
+          <div class="flex items-center justify-between gap-gutter-sm p-gutter-md rounded bg-light-surface-container-low border-[1.5px] border-light-outline-variant">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="gps-address" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">서울특별시 강북구 우이동 산 4-1 인근</span>
+              <span id="gps-subaddress" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">북한산국립공원 백운대 탐방로 구간</span>
+              <span id="gps-coords" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">
+                37.6584° N, 126.9779° E
+              </span>
+            </div>
+            <button id="refresh-gps-btn" type="button" class="inline-flex items-center justify-center px-3 min-h-11 rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container shrink-0">
+              <span data-design-text-token="label-md">위치 갱신</span>
+            </button>
+          </div>
+
+          <!-- KFS CSV Area Risk Verdict Banner -->
+          <div id="verdict-card" role="status" aria-live="polite" class="p-gutter-md rounded bg-light-secondary-container border-[1.5px] border-light-secondary flex items-start gap-gutter-md transition-colors duration-state-change">
+            <span id="verdict-icon-wrap" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary text-light-on-secondary shrink-0">
+              <span id="verdict-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">warning</span>
+            </span>
+            <div class="flex flex-col gap-gutter-xs flex-1">
+              <span id="verdict-eyebrow" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container tabular-nums">산림청 CSV · 반경 2km 내 3건 발생 이력</span>
+              <span id="verdict-heading" data-design-text-token="title-md" class="font-title text-title-md text-light-on-secondary-container">피해목 의심 지역입니다</span>
+              <p id="verdict-desc" data-design-text-token="body-md" class="font-body text-body-md text-light-on-secondary-container text-pretty">
+                가장 가까운 등록 피해목이 414m 거리에 있어 확산 방지를 위한 즉시 신고가 필요합니다.
+              </p>
+            </div>
+          </div>
+
+          <!-- KFS CSV Loader & Test Location Switcher -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs border-t-[1.5px] border-light-outline-variant">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs min-w-0">
+                <span class="material-symbols-outlined text-label-lg text-light-primary shrink-0" aria-hidden="true">table_view</span>
+                <span id="csv-filename" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate">산림청_소나무재선충_2026.csv</span>
+                <span id="csv-row-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums shrink-0">(1,248건)</span>
+              </div>
+              <label class="inline-flex items-center justify-center px-2.5 min-h-9 rounded bg-light-surface-container-lowest border-[1.5px] border-light-primary text-light-primary font-label text-label-sm cursor-pointer hover:bg-light-surface-variant shrink-0">
+                <span data-design-text-token="label-sm">CSV 교체</span>
+                <input id="csv-file-input" type="file" accept=".csv" class="sr-only">
+              </label>
+            </div>
+
+            <div role="radiogroup" aria-label="테스트 위치 전환" class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" data-preset-loc="bukhansan" aria-checked="true" role="radio" class="loc-preset-btn min-h-10 px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary border-[1.5px] border-light-primary font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">북한산 (의심 지역)</span>
+              </button>
+              <button type="button" data-preset-loc="seoraksan" aria-checked="false" role="radio" class="loc-preset-btn min-h-10 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant font-label text-label-sm hover:border-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">설악산 (비발생 지역)</span>
+              </button>
+            </div>
+
+            <!-- Nearby Outbreak History List -->
+            <div id="nearby-list" class="flex flex-col gap-gutter-xs pt-gutter-xs">
+              <div class="p-gutter-sm rounded bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">강북구 우이동 산 12-3 (방제완료)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums shrink-0">420m</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">도봉구 송추계곡 입구 (집중관리)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums shrink-0">890m</span>
+              </div>
+              <div class="p-gutter-sm rounded bg-light-surface-container-low flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">성북구 정릉동 산 87-1 (방제중)</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums shrink-0">1.4km</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">상세 위치 메모 (선택)</span>
+            <input id="location-memo" type="text" placeholder="예: 백운대 쉼터 이정표 오른쪽 10m 안쪽" aria-describedby="location-memo-hint" class="w-full min-h-12 px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-primary focus:ring-0">
+            <span id="location-memo-hint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">주변 이정표 번호를 적어주시면 방제팀이 더 빨리 찾습니다.</span>
+          </label>
+
+        </article>
+      </section>
+
+      <!-- Field Photo Attachment & Observation Input Section -->
+      <section aria-labelledby="photo-input-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="photo-input-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+            현장 사진 첨부 및 입력
+          </h2>
+          <span id="photo-count-badge" data-design-text-token="label-md" class="font-label text-label-md text-light-primary tabular-nums">1 / 3장</span>
+        </div>
+
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant flex flex-col gap-gutter-lg">
+          <!-- Photo Upload Grid (3 Slots) -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">피해목 현장 사진 (최대 3장)</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">나무 전체와 붉게 변한 가지를 함께 찍어주시면 판독이 빠릅니다.</span>
+            </div>
+
+            <div id="photo-grid" class="grid grid-cols-3 gap-gutter-sm">
+              <!-- Uploaded Preview Slot 1 -->
+              <div data-photo-slot="1" class="relative aspect-square rounded overflow-hidden border-[1.5px] border-light-primary bg-light-surface-container-low">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDg1iF5u-rB2ulV4S8HNCuT3bl2TFJNnqv64rDzyIvajo078aU0SvnONakcZhkrtpRH21hfUYlQrqIJdad9odqvGoCEbsppoMAxTJnOKetl-wOCtRsd-EjYQZfRv8aBXaj2ukp1AVwZm1YA-xSggAzlWv2ZkkzJBQIdL45nZlMEL3T4YTmFG57bS6O7gzoaKGKNvHpwYpnlWv_K1-08S6NN4pumU-nHjbaIK8WpNh92uyBFwNZSwnfJXGWnU_M6PkmSZA" alt="첨부된 현장 피해목 사진 1" class="w-full h-full object-cover">
+                <button type="button" data-remove-photo="1" aria-label="첨부 사진 1 삭제" class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-light-on-surface/80 text-light-surface-container-lowest inline-flex items-center justify-center hover:bg-light-on-surface">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">close</span>
+                </button>
+              </div>
+
+              <!-- Add Photo Slot 2 -->
+              <label class="aspect-square rounded border-[1.5px] border-dashed border-light-primary bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs cursor-pointer hover:bg-light-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">add_a_photo</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">사진 추가</span>
+                <input id="photo-input" type="file" accept="image/*" multiple class="sr-only">
+              </label>
+
+              <!-- Empty Slot 3 -->
+              <div class="aspect-square rounded border-[1.5px] border-dashed border-light-outline-variant bg-light-surface-container-lowest flex flex-col items-center justify-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-headline-md text-light-outline" aria-hidden="true">photo_camera</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-outline">선택 3</span>
+              </div>
+            </div>
+            <p id="photo-status" data-design-text-token="label-sm" class="hidden font-label text-label-sm text-light-primary"></p>
+          </div>
+
+          <!-- Suspected Tree Count (1-tap chips) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">피해 의심 나무 수</span>
+            <div role="radiogroup" aria-label="피해 의심 나무 수" class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" data-tree-count="1그루" aria-checked="true" role="radio" class="tree-count-btn min-h-11 px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary border-[1.5px] border-light-primary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">1그루</span>
+              </button>
+              <button type="button" data-tree-count="2~5그루" aria-checked="false" role="radio" class="tree-count-btn min-h-11 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">2~5그루</span>
+              </button>
+              <button type="button" data-tree-count="6그루 이상" aria-checked="false" role="radio" class="tree-count-btn min-h-11 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant font-label text-label-md hover:border-light-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">6그루 이상</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Field Observation Textarea -->
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">현장 관찰 내용 입력 (선택)</span>
+            <textarea id="field-notes" rows="3" placeholder="예: 등산로 옆 경사면에 위치해 있고, 주변 소나무 2그루도 잎이 마르기 시작했습니다." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-primary focus:ring-0"></textarea>
+          </label>
+        </article>
+      </section>
+
+      <!-- Optional Contact Section -->
+      <section aria-label="처리 결과 알림 설정">
+        <!-- COMPONENT: card-outlined -->
+        <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="p-gutter-lg rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="w-full flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">처리 결과 안내 연락처 (선택)</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-headline-md text-light-outline absolute left-3 pointer-events-none">phone_iphone</span>
+              <input id="reporter-phone" type="tel" placeholder="010-0000-0000" inputmode="numeric" class="w-full min-h-12 pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-primary focus:ring-0">
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">비워두셔도 익명으로 바로 신고할 수 있습니다.</span>
+          </label>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar -->
+    <footer class="fixed bottom-0 left-0 right-0 z-20 bg-light-surface-container-lowest border-t-[1.5px] border-light-outline-variant">
+      <div class="max-w-md mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col shrink-0">
+          <span id="footer-count" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface tabular-nums">2 / 5 선택됨</span>
+          <span id="footer-risk-short" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">관찰 필요</span>
+        </div>
+        <!-- COMPONENT: button-primary -->
+        <button id="submit-report-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center min-h-12 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <span id="submit-btn-text" data-design-text-token="label-lg">의심목 바로 신고하기</span>
+        </button>
+      </div>
+    </footer>
+
+    <!-- Submission Confirmation Dialog -->
+    <div id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" class="hidden fixed inset-0 z-30 bg-light-on-surface/50 flex items-end sm:items-center justify-center p-page-margin">
+      <div class="w-full max-w-md rounded-lg bg-light-surface-container-lowest border-[1.5px] border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-success-container text-on-success-container shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">check_circle</span>
+          </span>
+          <div>
+            <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">접수번호 PN-2026-0842</p>
+            <h3 id="confirm-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">신고가 정상 접수되었습니다</h3>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+          소중한 제보 감사합니다. 관할 산림청 및 지자체 방제팀에 GPS 좌표와 선택하신 <strong id="modal-symptom-count" class="text-light-on-surface">2개</strong>의 증상 정보가 전달되었습니다.
+        </p>
+
+        <button id="reset-report-btn" type="button" class="w-full inline-flex items-center justify-center min-h-12 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg">새로운 피해목 신고하기</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const checkboxes = Array.from(document.querySelectorAll('.symptom-checkbox'));
+      const accordionButtons = Array.from(document.querySelectorAll('[data-accordion-toggle]'));
+      const headerCountText = document.getElementById('header-count-text');
+      const footerCount = document.getElementById('footer-count');
+      const footerRiskShort = document.getElementById('footer-risk-short');
+      const riskBanner = document.getElementById('risk-banner');
+      const riskIcon = document.getElementById('risk-icon');
+      const riskTitle = document.getElementById('risk-title');
+      const riskSubtitle = document.getElementById('risk-subtitle');
+      const submitBtn = document.getElementById('submit-report-btn');
+      const submitBtnText = document.getElementById('submit-btn-text');
+      const confirmModal = document.getElementById('confirm-modal');
+      const modalSymptomCount = document.getElementById('modal-symptom-count');
+      const resetReportBtn = document.getElementById('reset-report-btn');
+      const refreshGpsBtn = document.getElementById('refresh-gps-btn');
+      const gpsCoords = document.getElementById('gps-coords');
+      const photoInput = document.getElementById('photo-input');
+      const photoStatus = document.getElementById('photo-status');
+
+      function updateChecklistUI() {
+        let checkedCount = 0;
+        checkboxes.forEach((cb) => {
+          const card = cb.closest('[data-symptom-card]');
+          if (cb.checked) {
+            checkedCount += 1;
+            card.classList.remove('border-light-outline-variant');
+            card.classList.add('border-light-primary', 'ring-1', 'ring-light-primary');
+          } else {
+            card.classList.remove('border-light-primary', 'ring-1', 'ring-light-primary');
+            card.classList.add('border-light-outline-variant');
+          }
+        });
+
+        headerCountText.textContent = checkedCount + ' / 5 선택';
+        footerCount.textContent = checkedCount + ' / 5 선택됨';
+
+        if (checkedCount === 0) {
+          riskBanner.className = 'p-gutter-md rounded bg-light-surface-container border-[1.5px] border-light-outline-variant flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change';
+          riskIcon.className = 'material-symbols-outlined text-headline-md text-light-on-surface-variant';
+          riskIcon.textContent = 'checklist';
+          riskTitle.className = 'font-label text-label-lg text-light-on-surface';
+          riskTitle.textContent = '해당하는 증상을 선택해 주세요';
+          riskSubtitle.className = 'font-label text-label-md text-light-on-surface-variant';
+          riskSubtitle.textContent = '1개 이상 선택하면 바로 신고할 수 있습니다.';
+          footerRiskShort.textContent = '증상 미선택';
+          submitBtn.disabled = true;
+          submitBtn.className = 'flex-1 inline-flex items-center justify-center min-h-12 px-5 py-3 rounded bg-light-surface-container-highest text-light-outline font-label text-label-lg cursor-not-allowed';
+          submitBtnText.textContent = '증상을 1개 이상 선택하세요';
+        } else if (checkedCount <= 2) {
+          riskBanner.className = 'p-gutter-md rounded bg-warning-container border-[1.5px] border-light-outline-variant flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change';
+          riskIcon.className = 'material-symbols-outlined text-headline-md text-on-warning-container';
+          riskIcon.textContent = 'info';
+          riskTitle.className = 'font-label text-label-lg text-on-warning-container';
+          riskTitle.textContent = '관찰 필요 (' + checkedCount + '개 증상 선택)';
+          riskSubtitle.className = 'font-label text-label-md text-on-warning-container';
+          riskSubtitle.textContent = '3개 이상 해당 시 재선충 감염 의심이 높습니다.';
+          footerRiskShort.textContent = '관찰 필요';
+          submitBtn.disabled = false;
+          submitBtn.className = 'flex-1 inline-flex items-center justify-center min-h-12 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary';
+          submitBtnText.textContent = '의심목 바로 신고하기';
+        } else {
+          riskBanner.className = 'p-gutter-md rounded bg-light-secondary-container border-[1.5px] border-light-secondary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change';
+          riskIcon.className = 'material-symbols-outlined text-headline-md text-light-on-secondary-container';
+          riskIcon.textContent = 'warning';
+          riskTitle.className = 'font-label text-label-lg text-light-on-secondary-container';
+          riskTitle.textContent = '재선충 의심 높음 (' + checkedCount + '개 증상 일치)';
+          riskSubtitle.className = 'font-label text-label-md text-light-on-secondary-container';
+          riskSubtitle.textContent = '방제 골든타임을 위해 지금 바로 신고해 주세요.';
+          footerRiskShort.textContent = '의심 높음 · 즉시 신고';
+          submitBtn.disabled = false;
+          submitBtn.className = 'flex-1 inline-flex items-center justify-center min-h-12 px-5 py-3 rounded bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary';
+          submitBtnText.textContent = '긴급 의심목 신고하기';
+        }
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', updateChecklistUI);
+      });
+
+      accordionButtons.forEach((btn) => {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-accordion-toggle');
+          const detail = document.getElementById('symptom-detail-' + id);
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+          btn.setAttribute('aria-expanded', String(!isExpanded));
+          btn.setAttribute('aria-label', id + (id === '1' ? '번 증상 구별 팁 ' : '번 증상 비교 사진 ') + (isExpanded ? '펼치기' : '접기'));
+          detail.classList.toggle('hidden', isExpanded);
+          icon.classList.toggle('rotate-180', !isExpanded);
+        });
+      });
+
+      const gpsMapContainer = document.getElementById('gps-map-container');
+      const mapPinWrapper = document.getElementById('map-pin-wrapper');
+      const recenterMapBtn = document.getElementById('recenter-map-btn');
+
+      if (gpsMapContainer && mapPinWrapper) {
+        gpsMapContainer.addEventListener('click', function (e) {
+          if (e.target.closest('#recenter-map-btn')) return;
+          const rect = gpsMapContainer.getBoundingClientRect();
+          const xPct = Math.max(10, Math.min(90, ((e.clientX - rect.left) / rect.width) * 100));
+          const yPct = Math.max(15, Math.min(80, ((e.clientY - rect.top) / rect.height) * 100));
+          mapPinWrapper.style.left = xPct.toFixed(1) + '%';
+          mapPinWrapper.style.top = yPct.toFixed(1) + '%';
+          const lat = (37.6584 + (50 - yPct) * 0.0001).toFixed(4);
+          const lng = (126.9779 + (xPct - 50) * 0.0001).toFixed(4);
+          gpsCoords.textContent = lat + '° N, ' + lng + '° E';
+        });
+      }
+
+      if (recenterMapBtn && mapPinWrapper) {
+        recenterMapBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          mapPinWrapper.style.left = '52%';
+          mapPinWrapper.style.top = '46%';
+          gpsCoords.textContent = '37.6584° N, 126.9779° E';
+        });
+      }
+
+      refreshGpsBtn.addEventListener('click', function () {
+        if (mapPinWrapper) {
+          mapPinWrapper.style.left = '50%';
+          mapPinWrapper.style.top = '50%';
+        }
+        gpsCoords.textContent = '37.6586° N, 126.9782° E';
+      });
+
+      const presetBtns = Array.from(document.querySelectorAll('.loc-preset-btn'));
+      const csvFileInput = document.getElementById('csv-file-input');
+      const csvFilename = document.getElementById('csv-filename');
+      const csvRowCount = document.getElementById('csv-row-count');
+      const gpsAddress = document.getElementById('gps-address');
+      const gpsSubaddress = document.getElementById('gps-subaddress');
+      const verdictCard = document.getElementById('verdict-card');
+      const verdictIconWrap = document.getElementById('verdict-icon-wrap');
+      const verdictIcon = document.getElementById('verdict-icon');
+      const verdictEyebrow = document.getElementById('verdict-eyebrow');
+      const verdictHeading = document.getElementById('verdict-heading');
+      const verdictDesc = document.getElementById('verdict-desc');
+      const outbreakPins = document.getElementById('outbreak-pins');
+      const nearbyList = document.getElementById('nearby-list');
+
+      const sampleRecords = [
+        { name: '강북구 우이동 산 12-3', lat: 37.6612, lng: 126.9810, detail: '방제완료' },
+        { name: '도봉구 송추계곡 입구', lat: 37.6648, lng: 126.9720, detail: '집중관리' },
+        { name: '성북구 정릉동 산 87-1', lat: 37.6480, lng: 126.9865, detail: '방제중' }
+      ];
+      let activeRecords = sampleRecords;
+      let currentLoc = { lat: 37.6584, lng: 126.9779 };
+
+      function haversineMeters(lat1, lon1, lat2, lon2) {
+        const R = 6371000;
+        const toRad = (deg) => (deg * Math.PI) / 180;
+        const dLat = toRad(lat2 - lat1);
+        const dLon = toRad(lon2 - lon1);
+        const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+        return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+      }
+
+      function evaluateArea() {
+        const nearby = activeRecords
+          .map((r) => ({ ...r, dist: haversineMeters(currentLoc.lat, currentLoc.lng, r.lat, r.lng) }))
+          .filter((r) => r.dist <= 2000)
+          .sort((a, b) => a.dist - b.dist);
+
+        if (nearby.length > 0) {
+          const minDist = nearby[0].dist >= 1000 ? (nearby[0].dist / 1000).toFixed(1) + 'km' : nearby[0].dist + 'm';
+          verdictCard.className = 'p-gutter-md rounded bg-light-secondary-container border-[1.5px] border-light-secondary flex items-start gap-gutter-md transition-colors duration-state-change';
+          verdictIconWrap.className = 'inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary text-light-on-secondary shrink-0';
+          verdictIcon.textContent = 'warning';
+          verdictEyebrow.className = 'font-label text-label-sm text-light-on-secondary-container tabular-nums';
+          verdictEyebrow.textContent = '산림청 CSV · 반경 2km 내 ' + nearby.length + '건 발생 이력';
+          verdictHeading.className = 'font-title text-title-md text-light-on-secondary-container';
+          verdictHeading.textContent = '피해목 의심 지역입니다';
+          verdictDesc.className = 'font-body text-body-md text-light-on-secondary-container text-pretty';
+          verdictDesc.textContent = '가장 가까운 등록 피해목이 ' + minDist + ' 거리에 있어 확산 방지를 위한 즉시 신고가 필요합니다.';
+          outbreakPins.classList.remove('hidden');
+          nearbyList.classList.remove('hidden');
+        } else {
+          verdictCard.className = 'p-gutter-md rounded bg-success-container border-[1.5px] border-light-primary flex items-start gap-gutter-md transition-colors duration-state-change';
+          verdictIconWrap.className = 'inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shrink-0';
+          verdictIcon.textContent = 'verified_user';
+          verdictEyebrow.className = 'font-label text-label-sm text-on-success-container tabular-nums';
+          verdictEyebrow.textContent = '산림청 CSV · 반경 2km 내 발생 이력 없음';
+          verdictHeading.className = 'font-title text-title-md text-on-success-container';
+          verdictHeading.textContent = '기존 피해 발생 지역이 아닙니다';
+          verdictDesc.className = 'font-body text-body-md text-on-success-container text-pretty';
+          verdictDesc.textContent = '반경 2km 내 등록 이력이 없습니다. 다만 증상이 보이면 신규 발생 방지를 위해 신고해 주세요.';
+          outbreakPins.classList.add('hidden');
+          nearbyList.classList.add('hidden');
+        }
+      }
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          presetBtns.forEach((b) => {
+            b.setAttribute('aria-checked', 'false');
+            b.className = 'loc-preset-btn min-h-10 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant font-label text-label-sm hover:border-light-primary transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.className = 'loc-preset-btn min-h-10 px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary border-[1.5px] border-light-primary font-label text-label-sm transition-colors duration-state-change';
+
+          if (btn.getAttribute('data-preset-loc') === 'seoraksan') {
+            currentLoc = { lat: 38.1705, lng: 128.4850 };
+            gpsAddress.textContent = '강원특별자치도 속초시 설악동 산 41 인근';
+            gpsSubaddress.textContent = '설악산국립공원 소공원 탐방로 구간';
+            gpsCoords.textContent = '38.1705° N, 128.4850° E';
+          } else {
+            currentLoc = { lat: 37.6584, lng: 126.9779 };
+            gpsAddress.textContent = '서울특별시 강북구 우이동 산 4-1 인근';
+            gpsSubaddress.textContent = '북한산국립공원 백운대 탐방로 구간';
+            gpsCoords.textContent = '37.6584° N, 126.9779° E';
+          }
+          evaluateArea();
+        });
+      });
+
+      if (csvFileInput) {
+        csvFileInput.addEventListener('change', function () {
+          const file = csvFileInput.files && csvFileInput.files[0];
+          if (!file) return;
+          csvFilename.textContent = file.name;
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            const lines = String(e.target.result || '').split(/\r?\n/).filter((l) => l.trim().length > 0);
+            if (lines.length > 1) {
+              const parsed = [];
+              for (let i = 1; i < lines.length; i++) {
+                const cols = lines[i].split(',');
+                const lat = parseFloat(cols[1]);
+                const lng = parseFloat(cols[2]);
+                if (!Number.isNaN(lat) && !Number.isNaN(lng)) {
+                  parsed.push({ name: cols[0] || '현장 지점', lat, lng, detail: cols[4] || '산림청 등록' });
+                }
+              }
+              if (parsed.length > 0) activeRecords = parsed;
+              csvRowCount.textContent = '(' + (lines.length - 1).toLocaleString() + '건)';
+            }
+            evaluateArea();
+          };
+          reader.readAsText(file, 'UTF-8');
+        });
+      }
+
+      const photoCountBadge = document.getElementById('photo-count-badge');
+      const treeCountBtns = Array.from(document.querySelectorAll('.tree-count-btn'));
+
+      treeCountBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          treeCountBtns.forEach((b) => {
+            b.setAttribute('aria-checked', 'false');
+            b.className = 'tree-count-btn min-h-11 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border-[1.5px] border-light-outline-variant font-label text-label-md hover:border-light-primary transition-colors duration-state-change';
+          });
+          btn.setAttribute('aria-checked', 'true');
+          btn.className = 'tree-count-btn min-h-11 px-gutter-sm py-gutter-xs rounded bg-light-primary text-light-on-primary border-[1.5px] border-light-primary font-label text-label-md transition-colors duration-state-change';
+        });
+      });
+
+      document.querySelectorAll('[data-remove-photo]').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const slot = btn.closest('[data-photo-slot]');
+          if (slot) slot.classList.add('hidden');
+          photoCountBadge.textContent = '0 / 3장';
+        });
+      });
+
+      photoInput.addEventListener('change', function () {
+        if (photoInput.files && photoInput.files.length > 0) {
+          const count = Math.min(photoInput.files.length + 1, 3);
+          photoCountBadge.textContent = count + ' / 3장';
+          photoStatus.textContent = '현장 사진 ' + photoInput.files.length + '장이 추가 첨부되었습니다.';
+          photoStatus.classList.remove('hidden');
+        }
+      });
+
+      submitBtn.addEventListener('click', function () {
+        const checkedCount = checkboxes.filter((cb) => cb.checked).length;
+        if (checkedCount === 0) return;
+        modalSymptomCount.textContent = checkedCount + '개';
+        confirmModal.classList.remove('hidden');
+      });
+
+      resetReportBtn.addEventListener('click', function () {
+        confirmModal.classList.add('hidden');
+        checkboxes.forEach((cb, index) => {
+          cb.checked = index < 2;
+        });
+        updateChecklistUI();
+      });
+
+      updateChecklistUI();
+    })();
+  </script>
+
+
+</body></html>

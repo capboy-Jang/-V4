@@ -1,0 +1,141 @@
+<script>
+(() => {
+  const form = document.getElementById("report");
+  const lat = form.elements.lat;
+  const lon = form.elements.lon;
+  const coord = document.getElementById("gps-coords");
+  const address = document.getElementById("gps-address");
+  const hint = document.getElementById("gps-subaddress");
+  const heading = document.getElementById("verdict-heading");
+  const description = document.getElementById("verdict-desc");
+  const submit = document.getElementById("submit-report-btn");
+  const feedback = document.getElementById("report-feedback");
+  let submitting = false;
+  form.noValidate = true;
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (submitting) return;
+    if (!form.querySelector('input[name="symptom"]:checked')) {
+      feedback.textContent = "증상을 1개 이상 선택해 주세요.";
+      return;
+    }
+    const invalid = [lat, lon].find(input => !input.validity.valid);
+    if (invalid) {
+      feedback.textContent = "위치 갱신을 누르거나 위도와 경도를 입력해 주세요.";
+      invalid.focus();
+      return;
+    }
+    submitting = true;
+    submit.disabled = true;
+    feedback.textContent = "신고를 접수하고 있습니다.";
+    try {
+      const body = new FormData(form);
+      let destination;
+      if (window.pineStreamlit) {
+        const response = await window.parent.pineRequest("submit", body);
+        if (response.error) throw new Error(response.error);
+        destination = response.location;
+      } else {
+        const response = await fetch(form.action, {method: "POST", headers: {Accept: "text/plain"}, body});
+        if (!response.ok) throw new Error(await response.text());
+        destination = response.redirected ? response.url : response.headers.get("Location");
+      }
+      if (!destination) throw new Error("신고 처리 현황 주소를 받지 못했습니다. 다시 시도해 주세요.");
+      if (window.pineStreamlit) await window.parent.pineRequest("navigate", destination);
+      else window.location.assign(destination);
+    } catch (error) {
+      feedback.textContent = error.message || "신고를 접수하지 못했습니다. 다시 시도해 주세요.";
+      submitting = false;
+      submit.disabled = !form.querySelector('input[name="symptom"]:checked');
+    }
+  });
+  let locationRevision = 0;
+  async function updateLocation() {
+    const revision = ++locationRevision;
+    if (!lat.value || !lon.value || !lat.validity.valid || !lon.validity.valid) {
+      coord.textContent = "좌표 미지정";
+      heading.textContent = "주변 감염목 이력";
+      description.textContent = "발견 위치를 지정하면 주변 피해 이력을 확인합니다.";
+      return;
+    }
+    address.textContent = "신고 위치";
+    coord.textContent = lat.value + "°, " + lon.value + "°";
+    try {
+      const point = {lat: lat.value, lon: lon.value};
+      let text;
+      if (window.pineStreamlit) {
+        text = (await window.parent.pineRequest("history", point)).text;
+      } else {
+        const response = await fetch("/history?" + new URLSearchParams(point));
+        if (!response.ok) throw new Error();
+        text = await response.text();
+      }
+      const [title, detail] = text.split("\n");
+      if (revision !== locationRevision) return;
+      heading.textContent = title;
+      description.textContent = detail || "";
+    } catch {
+      if (revision === locationRevision) heading.textContent = "이력을 조회하지 못했습니다";
+    }
+  }
+  lat.addEventListener("change", updateLocation);
+  lon.addEventListener("change", updateLocation);
+  function locate() {
+    if (!navigator.geolocation) {
+      hint.textContent = "기기 위치를 사용할 수 없습니다. 좌표를 직접 입력해 주세요.";
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(({coords}) => {
+      lat.value = coords.latitude.toFixed(6);
+      lon.value = coords.longitude.toFixed(6);
+      hint.textContent = "GPS 정확도 ±" + Math.round(coords.accuracy) + "m";
+      updateLocation();
+    }, () => { hint.textContent = "현재 위치를 가져오지 못했습니다. 좌표를 직접 입력해 주세요."; }, {timeout: 10000});
+  }
+  document.getElementById("refresh-gps-btn").addEventListener("click", locate);
+  document.getElementById("recenter-map-btn").addEventListener("click", locate);
+  document.querySelectorAll("[data-tree-count]").forEach(button => {
+    button.addEventListener("click", () => { form.elements.count.value = button.dataset.treeCount; });
+  });
+  const picker = document.getElementById("photo-input");
+  const grid = document.getElementById("photo-grid");
+  const template = grid.querySelector("[data-photo-slot]");
+  const message = document.getElementById("photo-status");
+  const photoCount = document.getElementById("photo-count-badge");
+  let previews = [];
+  function renderPhotos() {
+    for (const preview of previews) {
+      URL.revokeObjectURL(preview.querySelector("img").src);
+      preview.remove();
+    }
+    const files = Array.from(picker.files);
+    previews = files.map((file, index) => {
+      const card = template.cloneNode(true);
+      card.hidden = false;
+      card.querySelector("img").src = URL.createObjectURL(file);
+      card.querySelector("button").addEventListener("click", () => {
+        const remaining = new DataTransfer();
+        files.forEach((entry, position) => { if (position !== index) remaining.items.add(entry); });
+        picker.files = remaining.files;
+        renderPhotos();
+      });
+      grid.insertBefore(card, picker.parentElement);
+      return card;
+    });
+    picker.parentElement.hidden = files.length === 3;
+    grid.lastElementChild.hidden = files.length >= 2;
+    photoCount.textContent = files.length + " / 3장";
+  }
+  picker.addEventListener("change", () => {
+    const accepted = new DataTransfer();
+    for (const file of picker.files) {
+      if (accepted.items.length < 3 && file.type.startsWith("image/") && file.size <= 10 * 1024 * 1024) accepted.items.add(file);
+    }
+    const rejected = accepted.items.length !== picker.files.length;
+    message.textContent = rejected ? "사진은 최대 3장, 장당 10MB까지 첨부할 수 있습니다." : "";
+    message.classList.toggle("hidden", !rejected);
+    picker.files = accepted.files;
+    renderPhotos();
+  });
+})();
+</script>

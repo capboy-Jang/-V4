@@ -1,0 +1,48 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap");
+
+[data-testid="stAppViewContainer"] {
+  background: #f8faf7;
+}
+.stMainBlockContainer {
+  max-width: 46rem;
+  padding-top: 2rem;
+}
+.stMainBlockContainer :is(h1, h2, h3, p, label, button, small) {
+  font-family: "IBM Plex Sans KR", system-ui, sans-serif;
+}
+.stMainBlockContainer h1 {
+  color: #191c1b;
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  letter-spacing: -.035em;
+}
+.stMainBlockContainer h2, .stMainBlockContainer h3 {
+  color: #191c1b;
+  font-size: 1.3rem;
+}
+.brand {
+  background: #fff;
+  border-bottom: 1px solid #dce5db;
+  padding: .75rem 0;
+  color: #004526;
+}
+.brand strong, .brand small { display: block; }
+.brand strong { font-size: 1.4rem; }
+.brand small { margin-top: .2rem; color: #404942; }
+[data-testid="stVerticalBlockBorderWrapper"] {
+  background: #fff;
+  border-color: #bec9be;
+  border-radius: .65rem;
+}
+[data-testid="stExpander"] details {
+  background: #f2f4f1;
+  border-radius: .5rem;
+}
+[data-testid="stCheckbox"] label p { font-weight: 700; }
+[data-testid="stBaseButton-primary"] { min-height: 3rem; }
+.st-key-submit_report {
+  position: sticky;
+  bottom: .5rem;
+  z-index: 3;
+  background: #f8faf7;
+  box-shadow: 0 0 0 .5rem #f8faf7;
+}
